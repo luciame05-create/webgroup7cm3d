@@ -1,7 +1,649 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phase 3 | Group 7 | CM3D</title><link rel="stylesheet" href="style.css"></head><body><header class="nav"><a href="index.html">Group 7 &middot; CM3D</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li class="dd"><a href="fase1.html">Phase 1 &#9662;</a><ul><li><a href="fase1.html#s01">01 &nbsp;The object</a></li><li><a href="fase1.html#s02">02 &nbsp;Disassembly</a></li><li><a href="fase1.html#s03">03 &nbsp;Measuring</a></li><li><a href="fase1.html#s04">04 &nbsp;Modeling</a></li><li><a href="fase1.html#s05">05 &nbsp;Assembly & drawings</a></li><li><a href="fase1.html#s06">06 &nbsp;Challenges</a></li></ul></li><li><a href="fase2.html">Phase 2</a></li><li><a href="fase3.html" class="on">Phase 3</a></li><li><a href="nosotros.html">About us</a></li></ul></nav></header><main><div class="wrap" style="padding:5rem 2rem 2rem"><p>Phase 3 [M3] &middot; Due 22 Dec</p><h1>Phase 3<br><span class="it">Exploration</span></h1></div><section style="padding-top:2rem"><div class="wrap"><div class="ph"><strong>Part not modeled yet</strong>Free topic and open-ended modeling.<br>We do not know the object either. Check back after the deadline.</div><p><a href="index.html"><b>Back to home</b></a> &middot; <a href="fase2.html"><b>Phase 2</b></a></p></div></section></main><footer><div class="wm">Group 7</div><div class="g">
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phase 3 | Group 7 | CM3D</title><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+/* ===== Phase 3 identity: the chairs. Rietveld red, blue and yellow + black ===== */
+:root{--red:#E02B2B;--blue:#1F3FA8;--yel:#F2C200;--wood:#C98B4E;--card:#C69C6D}
+.p3-kick{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:1rem}
+.p3-sec{position:relative;overflow:hidden}
+.p3-num{display:flex;gap:1.2rem;align-items:baseline;margin-bottom:1rem}.p3-num span{font-size:clamp(3rem,8vw,7rem);font-weight:800;line-height:.9}
+.p3-lead{font-size:clamp(1.15rem,2vw,1.5rem);max-width:46ch}
+.slot{position:relative}.slot.empty img,.slot.empty video{display:none}
+.slot.empty::before{content:attr(data-empty);display:flex;align-items:center;justify-content:center;text-align:center;min-height:220px;border:2px dashed currentColor;opacity:.55;padding:2rem;font-size:.95rem}
+
+/* hero: the Red and Blue Chair, taken apart into planes (like our slide 2) */
+.p3-hero{position:relative;overflow:hidden;background:#fff;min-height:calc(100vh - 56px);display:flex;align-items:center;padding:4rem 0 3rem}
+.p3-planes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.p3-planes .pl{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.p3-planes .r{animation:p3in 1.1s cubic-bezier(.2,.8,.2,1) both}.p3-planes .b{animation:p3in 1.1s .15s cubic-bezier(.2,.8,.2,1) both}.p3-planes .y{animation:p3in 1s .35s both}
+@keyframes p3in{from{transform:translate(0,40%);opacity:0}}
+.p3-hero .wrap{position:relative;width:100%}
+.p3-hgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center}
+.p3-hero h1{font-size:clamp(3.4rem,11vw,9.5rem);line-height:.88}
+.p3-hero h1 .it{display:block;font-size:.55em;margin-top:.2rem}
+.p3-black{background:#0a0a0a;color:#fff;padding:1.4rem 1.6rem;margin-top:2rem;max-width:34rem;border-right:2.6rem solid var(--yel)}
+.p3-black p{margin:0}.p3-black p+p{margin-top:.6rem;opacity:.8;font-size:.95rem}
+.p3-chair{position:relative;justify-self:center;width:min(100%,460px)}
+.p3-chair img{width:100%;filter:drop-shadow(0 30px 30px #0005);transform:translate(var(--mx,0),var(--my,0));transition:transform .4s ease-out}
+.p3-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem;border-top:2px solid #111;padding-top:1rem;max-width:40rem}
+.p3-facts b{display:block;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1;font-weight:800}.p3-facts div{font-size:.85rem}
+
+/* 01 why: a zig zag line that draws itself */
+.p3-why{background:#f4efe7}
+.p3-why .wrap{position:relative}
+.p3-zz{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.p3-zz path{fill:none;stroke:var(--wood);stroke-width:46;stroke-linejoin:miter}
+.p3-steps{position:relative;display:grid;gap:5rem;margin:3rem 0 4rem}
+.p3-step{max-width:30rem;background:#f4efe7}.p3-step:nth-child(2){margin-left:auto}.p3-step:nth-child(3){margin-left:14%}
+.p3-step b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#8a5a2b;margin-bottom:.4rem}
+.p3-step h3{font-size:clamp(1.6rem,3.2vw,2.6rem)}
+.p3-step p{margin:0}
+.p3-vs{position:relative;background:#111;color:#fff;padding:2rem;max-width:56rem}
+.p3-toggle{display:inline-flex;border:2px solid #fff;margin-bottom:1.5rem}
+.p3-toggle button{background:none;border:0;color:#fff;font:inherit;font-weight:800;text-transform:uppercase;padding:.55rem 1.1rem;cursor:pointer;letter-spacing:.04em}
+.p3-toggle button.on{background:#fff;color:#111}
+.p3-vs dl{display:grid;grid-template-columns:11rem 1fr;gap:.2rem 1.5rem}
+.p3-vs dt{opacity:.6;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;padding:.7rem 0;border-top:1px solid #fff3}
+.p3-vs dd{padding:.6rem 0;border-top:1px solid #fff3;font-size:1.1rem;transition:opacity .25s,transform .25s}
+.p3-vs.swap dd{opacity:0;transform:translateX(12px)}
+
+/* 02 collection: the stage changes colour with every chair */
+.p3-col{background:var(--bg,#D62828);color:var(--ink,#fff);transition:background .6s,color .4s;padding-bottom:3rem}
+.p3-col .wrap{position:relative}
+.p3-sil{position:absolute;right:-8%;top:4%;width:62%;height:96%;background:currentColor;opacity:.09;-webkit-mask:var(--sil) right center/contain no-repeat;mask:var(--sil) right center/contain no-repeat;transition:opacity .4s;pointer-events:none}
+.p3-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 2rem}
+.p3-chips button{font:inherit;font-size:.85rem;font-weight:700;border:2px solid currentColor;background:transparent;color:inherit;padding:.35rem .85rem;cursor:pointer;border-radius:99px}
+.p3-chips button.on{background:currentColor}.p3-chips button.on span{color:var(--bg)}
+.p3-chips .sep{width:1px;background:currentColor;opacity:.4;margin:0 .4rem}
+.p3-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3rem;align-items:center;outline:none;touch-action:pan-y}
+.p3-flip{perspective:1400px;cursor:pointer;aspect-ratio:4/5;max-height:70vh;width:100%;max-width:470px;justify-self:center}
+.p3-flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.p3-flip.flipped .in{transform:rotateY(180deg)}
+.p3-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.p3-front{background:#fff;color:#111;align-items:center;justify-content:center;padding:2rem;box-shadow:0 30px 60px -20px #0006}
+.p3-front img{max-width:100%;max-height:82%;object-fit:contain;filter:drop-shadow(0 16px 18px #0003)}
+.p3-front small{position:absolute;bottom:1rem;left:1.2rem;right:1.2rem;display:flex;justify-content:space-between;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.p3-back{transform:rotateY(180deg);background:var(--ink,#111);color:var(--bg,#fff);padding:1.8rem;overflow:auto;box-shadow:0 30px 60px -20px #0006}
+.p3-back h4{font-size:1.4rem;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:1rem;line-height:1}
+.p3-back dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.55rem 1rem;font-size:.92rem}
+.p3-back dt{opacity:.55;text-transform:uppercase;font-size:.72rem;letter-spacing:.06em;padding-top:.15rem}
+.p3-back .fact{margin-top:1.3rem;padding-top:1rem;border-top:1px solid currentColor;font-style:italic;font-size:.95rem}
+.p3-info .count{font-size:.85rem;letter-spacing:.1em;font-weight:700;opacity:.75}
+.p3-info h3{font-size:clamp(2.2rem,5vw,4.4rem);margin:.4rem 0 .6rem}
+.p3-info .meta{font-size:1.15rem;margin-bottom:1.2rem}.p3-info .meta b{font-weight:800}
+.p3-info .by{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.p3-tag{display:inline-block;border:1.5px solid currentColor;border-radius:99px;padding:.15rem .7rem;font-size:.8rem;font-weight:700}
+.p3-info .ch{border-left:4px solid currentColor;padding-left:1rem;margin:1.2rem 0;font-size:.98rem}
+.p3-btns{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.4rem}
+.p3-btn{font:inherit;font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.04em;padding:.7rem 1.1rem;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.p3-btn.fill{background:currentColor}.p3-btn.fill span{color:var(--bg)}
+.p3-arrows{display:flex;gap:.6rem;margin-left:auto}
+.p3-arrows button{width:3.2rem;height:3.2rem;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font-size:1.4rem;cursor:pointer}
+.p3-arrows button:hover{background:currentColor}.p3-arrows button:hover span{color:var(--bg)}
+.p3-anim{animation:p3slide .5s cubic-bezier(.2,.8,.2,1)}.p3-anim.back{animation-name:p3slideb}
+@keyframes p3slide{from{opacity:0;transform:translateX(40px)}}@keyframes p3slideb{from{opacity:0;transform:translateX(-40px)}}
+.p3-time{position:relative;height:64px;margin-top:3rem;border-top:2px solid currentColor}
+.p3-time button{color:inherit;position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;background:var(--bg);cursor:pointer;transform:translateX(-50%);padding:0}
+.p3-time button.on{background:currentColor;transform:translateX(-50%) scale(1.35)}
+.p3-time button:hover::after,.p3-time button.on::after{content:attr(data-label);position:absolute;top:22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.72rem;font-weight:700}
+.p3-time .yr{position:absolute;top:34px;font-size:.72rem;opacity:.6;transform:translateX(-50%)}
+.p3-time button.dim{opacity:.25}
+.p3-time button.al::after{left:0;transform:none}.p3-time button.ar::after{left:auto;right:0;transform:none}
+
+/* compare dialog */
+.p3-dlg{margin:auto;border:0;padding:0;background:#111;color:#fff;width:min(92vw,880px);max-height:92vh}
+.p3-dlg::backdrop{background:#000c}
+.p3-dlg header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;gap:1rem}
+.p3-dlg header b{font-size:1.1rem;text-transform:uppercase}
+.p3-dlg header button{background:#fff;color:#111;border:0;font:inherit;font-weight:800;padding:.4rem .8rem;cursor:pointer}
+.p3-cmp{position:relative;background:#fff;aspect-ratio:4/3;--x:50%}
+.p3-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:1.5rem}
+.p3-cmp .top{clip-path:inset(0 calc(100% - var(--x)) 0 0);background:#ece9e3}
+.p3-cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:3px;background:#111;transform:translateX(-50%);pointer-events:none}
+.p3-cmp .bar::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#111;color:#fff;width:2.4rem;height:2.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.p3-cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.p3-cmp .lab{position:absolute;top:.8rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#111;color:#fff;padding:.2rem .5rem}
+.p3-cmp .lab.l{left:.8rem}.p3-cmp .lab.r{right:.8rem}
+.p3-dlg .cap{padding:.8rem 1.2rem 1.1rem;font-size:.85rem;opacity:.75}
+.p3-single{background:#fff;display:flex;align-items:center;justify-content:center;max-height:70vh}.p3-single img{max-width:100%;max-height:70vh;object-fit:contain}
+
+/* 03 tools: Steltman blocks */
+.p3-tools{background:var(--yel)}
+.p3-tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.p3-tc{perspective:1000px;height:250px;cursor:pointer}
+.p3-tc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.p3-tc.flipped .in{transform:rotateY(180deg)}
+.p3-tc .f,.p3-tc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.p3-tc .f{background:#111;color:#fff}.p3-tc:nth-child(3n+2) .f{background:#fff;color:#111}.p3-tc:nth-child(3n) .f{background:var(--blue);color:#fff}
+.p3-tc .f b{font-size:clamp(3.5rem,7vw,5.5rem);line-height:.85;font-weight:800}
+.p3-tc .f h3{margin:0;font-size:1.5rem}.p3-tc .f small{opacity:.7}
+.p3-tc .b{transform:rotateY(180deg);background:#fff;color:#111;border:3px solid #111}
+.p3-tc .b p{margin:0;font-size:1rem}.p3-tc .b small{font-weight:800;text-transform:uppercase;font-size:.75rem;letter-spacing:.06em}
+.p3-src{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem}
+.p3-src span{background:#111;color:#fff;padding:.5rem .9rem;font-size:.9rem}.p3-src span b{color:var(--yel);margin-right:.4rem}
+
+/* 04 the dog: Dúplex legs as lines (like our slide 7) */
+.p3-dog{background:#fff}
+.p3-legs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.p3-legs path{fill:none;stroke-width:26;stroke-linecap:round}
+.p3-dgrid{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3.5rem;align-items:start}
+.p3-player{background:#111;padding:.8rem;position:relative}
+.p3-player video{aspect-ratio:3/4;object-fit:cover;background:#ddd}
+.p3-tabs{display:flex;gap:0;margin-bottom:.8rem}
+.p3-tabs button{flex:1;font:inherit;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;padding:.6rem .4rem;background:#222;color:#fff;border:0;cursor:pointer}
+.p3-tabs button.on{background:var(--yel);color:#111}
+.p3-sound{position:absolute;right:1.4rem;bottom:1.4rem;background:#fff;color:#111;border:0;font:inherit;font-weight:800;font-size:.8rem;padding:.5rem .8rem;cursor:pointer;display:none}
+.p3-player.final .p3-sound{display:block}
+.p3-quote{background:var(--red);color:#fff;padding:2rem;margin:1.5rem 0;font-size:1.05rem}
+.p3-quote p{max-width:none}.p3-quote p:last-child{margin:0;font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.p3-frames{display:flex;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin:1.5rem 0}
+.p3-frames div{line-height:1}.p3-frames b{font-size:clamp(3.5rem,8vw,6rem);font-weight:800;display:block}
+.p3-frames .old b{text-decoration:line-through;text-decoration-thickness:6px;opacity:.35}
+.p3-frames small{font-size:.85rem}
+.p3-insp{display:flex;gap:1rem;align-items:center;background:var(--yel);padding:1rem;max-width:30rem}
+.p3-insp img{width:84px;flex:none;mix-blend-mode:multiply}.p3-insp p{margin:0;font-size:.9rem}
+
+/* 05 exhibition */
+.p3-expo{background:#000;color:#fff}
+.p3-room{position:relative;aspect-ratio:16/9;background:#050505 center/cover no-repeat;margin-top:2rem;overflow:hidden;user-select:none;-webkit-user-select:none}
+.p3-room.on{background-image:none!important}
+.p3-room canvas{display:block;width:100%!important;height:100%!important;outline:none}
+.p3-enter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:linear-gradient(#0000,#000a);text-align:center;padding:1rem}
+.p3-enter button{font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:1.1rem;padding:1rem 1.8rem;background:#fff;color:#000;border:0;cursor:pointer}
+.p3-enter button:hover{background:var(--yel)}
+.p3-enter small{opacity:.75;max-width:40ch}
+.p3-room.on .p3-enter{display:none}
+.p3-ui{position:absolute;inset:0;pointer-events:none;display:none}.p3-room.on .p3-ui{display:block}
+.p3-ui>*{pointer-events:auto}
+.p3-zones{position:absolute;top:.8rem;left:.8rem;display:flex;flex-wrap:wrap;gap:.4rem;max-width:60%}
+.p3-zones button,.p3-tl button{font:inherit;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#000b;color:#fff;border:1.5px solid #fff6;padding:.4rem .7rem;cursor:pointer;backdrop-filter:blur(4px)}
+.p3-zones button i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.4rem;font-style:normal}
+.p3-tl{position:absolute;top:.8rem;right:.8rem;display:flex;gap:.4rem}
+.p3-switch{display:flex;align-items:center;gap:.5rem}
+.p3-switch i{width:2.2rem;height:1.2rem;border-radius:99px;background:var(--yel);position:relative;transition:background .3s}
+.p3-switch i::after{content:"";position:absolute;top:.15rem;left:1.15rem;width:.9rem;height:.9rem;border-radius:50%;background:#000;transition:left .3s}
+.p3-switch.off i{background:#444}.p3-switch.off i::after{left:.15rem;background:#fff}
+.p3-card{position:absolute;left:.8rem;bottom:.8rem;width:min(330px,calc(100% - 1.6rem));background:#fff;color:#111;padding:1.1rem 1.2rem;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.p3-card.show{transform:none}
+.p3-card h4{font-size:1.3rem;text-transform:uppercase;line-height:1;margin-bottom:.3rem}
+.p3-card p{margin:.2rem 0;font-size:.88rem}
+.p3-card .row2{display:flex;gap:.5rem;margin-top:.7rem}
+.p3-card button{font:inherit;font-size:.75rem;font-weight:800;text-transform:uppercase;background:#111;color:#fff;border:0;padding:.45rem .7rem;cursor:pointer}
+.p3-card button.x{background:none;color:#111;border:1.5px solid #111}
+.p3-pad{position:absolute;right:.8rem;bottom:.8rem;display:grid;grid-template-columns:repeat(3,2.6rem);grid-template-rows:repeat(2,2.6rem);gap:.3rem}
+.p3-pad button{background:#000b;color:#fff;border:1.5px solid #fff6;font-size:1.1rem;cursor:pointer;touch-action:none}
+.p3-pad .u{grid-column:2;grid-row:1}.p3-pad .l{grid-column:1;grid-row:2}.p3-pad .d{grid-column:2;grid-row:2}.p3-pad .r{grid-column:3;grid-row:2}
+.p3-help{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.2rem;font-size:.85rem;opacity:.8}
+.p3-help b{display:block;color:var(--yel);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.p3-room:fullscreen{aspect-ratio:auto}
+
+/* 06 AI: Wiggle curves (slide 9) */
+.p3-ai{background:#efe6d6;color:#3a2514}
+.p3-wig{position:absolute;left:-4%;top:0;height:100%;width:auto;pointer-events:none;opacity:.9}
+.p3-ai .wrap{position:relative}
+.p3-aigrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start;margin-left:auto;max-width:900px}
+.p3-goal{background:#74482b;color:#fff;padding:1.6rem 1.8rem}.p3-goal p{margin:0}.p3-goal p+p{margin-top:.8rem}
+.p3-ai3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.5rem}
+.p3-ai3 figure{background:#fff8;padding:1rem}.p3-ai3 figcaption{color:#3a2514;font-weight:700}
+
+/* 07 renders */
+.p3-ren{background:var(--grey)}
+.p3-rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0 3rem}
+.p3-rgrid figure{margin:0}.p3-rgrid img{aspect-ratio:4/5;object-fit:cover;cursor:zoom-in;background:#ddd}
+.p3-rgrid.all img{aspect-ratio:16/10}
+.p3-mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem}
+.p3-mini button{aspect-ratio:1;border:0;padding:10%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.p3-mini button:hover{transform:translateY(-4px)}
+.p3-mini img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 6px #0003)}
+.p3-h3{font-size:clamp(1.4rem,2.6vw,2rem);margin:2.5rem 0 .3rem}
+
+/* 08 lights off */
+.p3-end{overflow:hidden;background:#000;color:#fff;text-align:center;padding:6rem 0 7rem;transition:background 1s}
+.p3-lamps{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2rem,10vw,9rem);height:clamp(260px,42vw,420px);margin:2rem 0}
+.p3-lamp{position:relative;height:100%}
+.p3-lamp img{height:100%;filter:brightness(0) invert(.18);transition:filter 1s}
+.p3-lamp i{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffe2a8 0,#ffcf7a55 30%,#0000 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity 1.1s;pointer-events:none}
+.p3-end.on{background:#17120b}
+.p3-end.on .p3-lamp img{filter:none}
+.p3-end.on .p3-lamp i{opacity:1}
+.p3-end .word{font-size:clamp(4rem,16vw,13rem);font-weight:800;letter-spacing:-.05em;line-height:.85;opacity:0;transform:translateY(20px);transition:opacity .8s .5s,transform .8s .5s}
+.p3-end.on .word{opacity:1;transform:none}
+.p3-end p{margin:1rem auto}
+.p3-big{font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:1rem 2rem;background:var(--yel);color:#000;border:0;cursor:pointer;font-size:1rem}
+.p3-learn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;text-align:left;margin:3.5rem 0 0}
+.p3-learn div{border-top:2px solid #fff4;padding-top:.8rem;font-size:.95rem}.p3-learn b{display:block;color:var(--yel);margin-bottom:.3rem}
+.p3-next{display:inline-block;margin-top:2.5rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid #fff;text-decoration:none}
+
+@media(max-width:900px){
+ .p3-hgrid,.p3-stage,.p3-dgrid,.p3-aigrid{grid-template-columns:minmax(0,1fr)}
+ .p3-chair{width:min(70%,320px);order:-1}
+ .p3-tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .p3-help,.p3-learn{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .p3-room{aspect-ratio:4/5}
+ .p3-rgrid,.p3-ai3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .p3-mini{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .p3-sil{width:100%;right:-30%;opacity:.07}
+ .p3-vs dl{grid-template-columns:minmax(0,1fr)}.p3-vs dt{border:0;padding-bottom:0}.p3-vs dd{border:0;padding-top:0}
+ .p3-step:nth-child(3){margin-left:0}
+ .p3-zones{max-width:70%}
+}
+@media(max-width:560px){
+ .p3-facts{grid-template-columns:repeat(2,1fr)}
+ .p3-tgrid{grid-template-columns:minmax(0,1fr)}.p3-tc{height:210px}
+ .p3-rgrid{grid-template-columns:minmax(0,1fr)}
+ .p3-arrows{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="nav"><a href="index.html">Group 7 &middot; CM3D</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li class="dd"><a href="fase1.html">Phase 1 &#9662;</a><ul><li><a href="fase1.html#s01">01 &nbsp;The object</a></li><li><a href="fase1.html#s02">02 &nbsp;Disassembly</a></li><li><a href="fase1.html#s03">03 &nbsp;Measuring</a></li><li><a href="fase1.html#s04">04 &nbsp;Modeling</a></li><li><a href="fase1.html#s05">05 &nbsp;Assembly & drawings</a></li><li><a href="fase1.html#s06">06 &nbsp;Challenges</a></li></ul></li><li class="dd"><a href="fase2.html">Phase 2 &#9662;</a><ul><li><a href="fase2.html#s01">01 &nbsp;The object</a></li><li><a href="fase2.html#s02">02 &nbsp;Disassembly</a></li><li><a href="fase2.html#s03">03 &nbsp;Surfaces</a></li><li><a href="fase2.html#s04">04 &nbsp;Everyone&rsquo;s battle</a></li><li><a href="fase2.html#s05">05 &nbsp;The turning point</a></li><li><a href="fase2.html#s06">06 &nbsp;Teamwork</a></li><li><a href="fase2.html#s07">07 &nbsp;Assembly</a></li><li><a href="fase2.html#s08">08 &nbsp;Renders</a></li><li><a href="fase2.html#s09">09 &nbsp;What we learned</a></li></ul></li><li class="dd"><a href="fase3.html" class="on">Phase 3 &#9662;</a><ul><li><a href="fase3.html#s01">01 &nbsp;Why chairs?</a></li><li><a href="fase3.html#s02">02 &nbsp;The collection</a></li><li><a href="fase3.html#s03">03 &nbsp;Six tools</a></li><li><a href="fase3.html#s04">04 &nbsp;The dog &amp; the Dúplex</a></li><li><a href="fase3.html#s05">05 &nbsp;Walk the exhibition</a></li><li><a href="fase3.html#s06">06 &nbsp;Testing AI</a></li><li><a href="fase3.html#s07">07 &nbsp;Renders</a></li><li><a href="fase3.html#s08">08 &nbsp;Lights off</a></li></ul></li><li><a href="nosotros.html">About us</a></li></ul></nav></header>
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="p3-hero" id="top">
+ <svg class="p3-planes" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g class="pl" id="plr"><path class="r" d="M1250 -20 L1640 -20 L1640 920 L1400 920 Q1290 600 1160 470 Z" fill="#E02B2B"/></g>
+  <g class="pl" id="plb"><path class="b" d="M-40 640 L940 640 L1180 920 L-40 920 Z" fill="#1F3FA8"/></g>
+  <g class="pl" id="ply"><rect class="y" x="1460" y="120" width="70" height="70" fill="#F2C200"/><rect class="y" x="905" y="590" width="50" height="50" fill="#F2C200"/></g>
+ </svg>
+ <div class="wrap"><div class="p3-hgrid">
+  <div>
+   <p class="p3-kick">Phase 3 [M3] &middot; Free topic &middot; 17 Nov &ndash; 22 Dec</p>
+   <h1>Chairs <span class="it">and etc&hellip;</span></h1>
+   <div class="p3-black"><p class="sub" style="margin:0">Something that lets us sleep at night.</p>
+   <p>Fourteen iconic chairs and lamps, modelled each on our own, in six different tools. Then a dog, a stool and a black room to walk through.</p></div>
+   <div class="p3-facts">
+    <div><b>14</b>chairs &amp; lamps</div><div><b>6</b>tools</div><div><b>165</b>hand-drawn frames</div><div><b>0</b>assemblies together</div>
+   </div>
+  </div>
+  <div class="p3-chair" id="heroChair"><img src="f3/redblue_3d.webp" alt="Our 3D model of the Red and Blue Chair by Gerrit Rietveld"></div>
+ </div></div>
+</section>
+
+<!-- ================= 01 WHY ================= -->
+<section class="p3-sec p3-why" id="s01">
+ <svg class="p3-zz" viewBox="0 0 1000 1600" preserveAspectRatio="none" aria-hidden="true"><path id="zz" d="M620 -40 L620 360 L180 720 L780 720 L780 1180 L300 1640"/></svg>
+ <div class="wrap">
+  <div class="p3-num"><span>01</span><h2>Why chairs?</h2></div>
+  <p class="p3-lead">The honest answer: because after the iron, we needed to enjoy this subject again.</p>
+  <div class="p3-steps">
+   <div class="p3-step"><b>Before</b><h3>One iron. Four people. One assembly.</h3><p>In Phase 2 we did everything together, on a single object full of surfaces. Every part depended on someone else&rsquo;s part, and the assembly was hard work until the very last day.</p></div>
+   <div class="p3-step"><b>The idea</b><h3>Split up, on purpose.</h3><p>This time each of us would model on our own, but inside one common theme we all liked: iconic chairs, plus the lamps and objects that came along the way (the &ldquo;and etc.&rdquo;). And no more surfaces, please.</p></div>
+   <div class="p3-step"><b>The result</b><h3>It worked.</h3><p>Fourteen objects, six tools, and real practice for the exam: reading technical drawings, 2D AutoCAD files, PDFs and vector profiles. In our own words, a much lighter and more enjoyable project than the previous ones.</p></div>
+  </div>
+  <div class="p3-vs" id="vs">
+   <div class="p3-toggle" role="tablist"><button class="on" data-k="2" role="tab" aria-selected="true">Phase 2</button><button data-k="3" role="tab" aria-selected="false">Phase 3</button></div>
+   <dl>
+    <dt>Objects</dt><dd data-2="1 iron" data-3="14 chairs &amp; lamps">1 iron</dd>
+    <dt>How we worked</dt><dd data-2="All four on the same object" data-3="Each on our own, same theme">All four on the same object</dd>
+    <dt>Software</dt><dd data-2="SolidWorks" data-3="SolidWorks, Fusion 360, SketchUp, AutoCAD, Blender, Procreate">SolidWorks</dd>
+    <dt>Surfaces</dt><dd data-2="Everywhere" data-3="One chair, by choice (the Panton)">Everywhere</dd>
+    <dt>Assembly</dt><dd data-2="The nightmare" data-3="Not needed">The nightmare</dd>
+    <dt>Mood</dt><dd data-2="&ldquo;Demos um passo maior do que a perna&rdquo;" data-3="Fun. Finally.">&ldquo;Demos um passo maior do que a perna&rdquo;</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 02 COLLECTION ================= -->
+<section class="p3-sec p3-col" id="s02">
+ <div class="p3-sil" id="sil"></div>
+ <div class="wrap">
+  <div class="p3-num"><span>02</span><h2>The collection</h2></div>
+  <div class="p3-chips" id="chips" aria-label="Filter the collection">
+   <button class="on" data-f="all"><span>All 14</span></button>
+   <button data-f="z:lucia"><span>Lucía</span></button><button data-f="z:joao"><span>João</span></button><button data-f="z:martin"><span>Martín</span></button><button data-f="z:ines"><span>Inês</span></button>
+   <i class="sep"></i>
+   <button data-f="s:SolidWorks"><span>SolidWorks</span></button><button data-f="s:Fusion 360"><span>Fusion 360</span></button><button data-f="s:SketchUp"><span>SketchUp</span></button>
+   <i class="sep"></i>
+   <button data-sort="person"><span>Sort by person</span></button>
+  </div>
+  <div class="p3-stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Chairs and lamps, use the arrow keys">
+   <div class="p3-flip" id="flip" role="button" tabindex="0" aria-label="Flip the card">
+    <div class="in">
+     <div class="p3-face p3-front"><img id="cImg" src="f3/redblue_3d.webp" alt=""><small><span id="cWho">Lucía</span><span>Tap to flip &#8635;</span></small></div>
+     <div class="p3-face p3-back"><h4 id="bName"></h4><dl id="bList"></dl><p class="fact" id="bFact"></p></div>
+    </div>
+   </div>
+   <div class="p3-info" id="info" aria-live="polite">
+    <div class="count" id="cCount">01 / 14</div>
+    <h3 id="cName">Red and Blue Chair</h3>
+    <div class="meta" id="cMeta"></div>
+    <p id="cStory"></p>
+    <div class="by" id="cTags"></div>
+    <p class="ch" id="cCh"></p>
+    <div class="p3-btns">
+     <button class="p3-btn fill" id="cFlip"><span>Data sheet</span></button>
+     <button class="p3-btn" id="cCmp">Original vs ours</button>
+     <div class="p3-arrows"><button id="prev" aria-label="Previous"><span>&larr;</span></button><button id="next" aria-label="Next"><span>&rarr;</span></button></div>
+    </div>
+   </div>
+  </div>
+  <div class="p3-time" id="time" aria-label="Timeline"></div>
+ </div>
+</section>
+<dialog class="p3-dlg" id="dlg"><header><b id="dTitle"></b><button id="dClose">Close</button></header><div id="dBody"></div><p class="cap" id="dCap"></p></dialog>
+
+<!-- ================= 03 TOOLS ================= -->
+<section class="p3-sec p3-tools" id="s03">
+ <div class="wrap">
+  <div class="p3-num"><span>03</span><h2>Six tools</h2></div>
+  <p class="p3-lead">The goal was to model in different programs, not only SolidWorks, and to leave a ready base for the animations. Tap a card to read the verdict.</p>
+  <div class="p3-tgrid" id="tools">
+   <div class="p3-tc" tabindex="0"><div class="in"><div class="f"><b>11</b><div><h3>SolidWorks</h3><small>pieces &middot; everyone</small></div></div><div class="b"><small>Home base</small><p>Our exam software, so most of the collection was also exam training. Eleven of the fourteen pieces.</p></div></div></div>
+   <div class="p3-tc" tabindex="0"><div class="in"><div class="f"><b>2</b><div><h3>Fusion 360</h3><small>pieces &middot; Inês</small></div></div><div class="b"><small>First time &middot; Inês</small><p>Steltman and Dúplex. The verdict: cleaner, more organised and more intuitive for design and prototyping than SolidWorks. It has a tool literally called &ldquo;Tube&rdquo;.</p></div></div></div>
+   <div class="p3-tc" tabindex="0"><div class="in"><div class="f"><b>1</b><div><h3>SketchUp</h3><small>piece &middot; Martín</small></div></div><div class="b"><small>Warm-up &middot; Martín</small><p>A familiar program to get going with the Taliesin chair, before moving to SolidWorks for the Standard chair and the TMC lamp.</p></div></div></div>
+   <div class="p3-tc" tabindex="0"><div class="in"><div class="f"><b>1</b><div><h3>AutoCAD</h3><small>drawing &middot; Lucía</small></div></div><div class="b"><small>Starting point &middot; Lucía</small><p>Not to model, but to start from: the Paimio chair was built from a 2D AutoCAD drawing, where every radius counts.</p></div></div></div>
+   <div class="p3-tc" tabindex="0"><div class="in"><div class="f"><b>1</b><div><h3>Blender</h3><small>render &middot; Inês</small></div></div><div class="b"><small>Familiar &middot; Inês</small><p>The Dúplex render that the dog jumps on. Inês had used Blender before, so it was the safe part of a risky idea.</p></div></div></div>
+   <div class="p3-tc" tabindex="0"><div class="in"><div class="f"><b>165</b><div><h3>Procreate</h3><small>frames &middot; Inês</small></div></div><div class="b"><small>First time &middot; Inês</small><p>Her first animation ever, drawn frame by frame. It was going to be 400 frames. More on that below.</p></div></div></div>
+  </div>
+  <div class="p3-src" aria-label="What we modelled from"><span><b>5</b>from technical drawings (one of them a PDF)</span><span><b>1</b>from a 2D AutoCAD file</span><span><b>1</b>from a vector profile</span><span><b>1</b>from studied points + 3D sketch</span></div>
+ </div>
+</section>
+
+<!-- ================= 04 THE DOG ================= -->
+<section class="p3-sec p3-dog" id="s04">
+ <svg class="p3-legs" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M40 1040 C 60 600, 150 300, 420 -40" stroke="#1F3FA8"/>
+  <path d="M1560 -40 C 1500 120, 1600 200, 1520 330 C 1440 460, 1560 520, 1490 660 C 1420 800, 1540 880, 1500 1040" stroke="#F2C200"/>
+ </svg>
+ <div class="wrap">
+  <div class="p3-num"><span>04</span><h2>The dog &amp; the Dúplex</h2></div>
+  <div class="p3-dgrid">
+   <div class="p3-player final" id="player">
+    <div class="p3-tabs" role="tablist"><button data-v="pencil">Pencil test</button><button data-v="draft">Draft</button><button data-v="final" class="on">Final &#9834;</button></div>
+    <video id="dogv" src="f3/dog_final.mp4" poster="f3/dog_final_poster.jpg" muted loop playsinline preload="metadata"></video>
+    <button class="p3-sound" id="sound">&#128264; Sound on</button>
+   </div>
+   <div>
+    <p class="p3-lead">A 3D render in Blender plus a 2D animation drawn in Procreate: a dog jumps from the floor onto the stool.</p>
+    <div class="p3-quote">
+     <p>&ldquo;I had never animated before, but it was something I really wanted to try and doing it with the Dúplex Stool made total sense, since the stool itself already has a playful shape and called for an animation in that style. I took inspiration from the dog drawing on Mariscal&rsquo;s website to make it jump from the floor onto the stool over my render, and I loved the process, even though coordinating each frame so the movement wouldn&rsquo;t look awkward was tricky and time-consuming. I initially planned 400 frames with zoom and slow motion, but ended up getting lost and scaled it down to 165 frames. I also added some sound effects that immediately brought more life to the video. It took work, but that&rsquo;s what makes it fun!&rdquo;</p>
+     <p>Inês Santos</p>
+    </div>
+    <div class="p3-frames" id="frames"><div class="old"><b>400</b><small>frames planned, with zoom and slow motion</small></div><div><b id="fcount">0</b><small>frames drawn, one by one</small></div></div>
+    <div class="p3-insp"><img src="f3/mariscal_dog.jpg" alt="Mariscal's dog illustration with the Dúplex stool"><p><b>Inspiration.</b> The dog drawings on Mariscal&rsquo;s official website. Illustration &copy; Mariscal.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 05 EXHIBITION ================= -->
+<section class="p3-sec p3-expo" id="s05">
+ <div class="wrap">
+  <div class="p3-num"><span>05</span><h2>Walk the exhibition</h2></div>
+  <p class="p3-lead">Fourteen pieces, four zones, one black room. Each piece on its plinth, under its own spotlight. Walk in, get close, and try the light switch.</p>
+  <div class="p3-room" id="room" style="background-image:url(f3/expo_poster.jpg)">
+   <div class="p3-enter"><button id="enter">Enter the exhibition &rarr;</button><small>Interactive 3D. Works best on a computer; on a phone, use the arrows.</small></div>
+   <div class="p3-ui">
+    <div class="p3-zones" id="zones">
+     <button data-z="lucia"><i style="background:#E02B2B"></i>Lucía</button><button data-z="joao"><i style="background:#3f63ff"></i>João</button><button data-z="martin"><i style="background:#F2C200"></i>Martín</button><button data-z="ines"><i style="background:#C69C6D"></i>Inês</button>
+    </div>
+    <div class="p3-tl"><button class="p3-switch" id="lights" aria-pressed="true"><i></i>Lights</button><button id="fs" aria-label="Full screen">&#x26F6;</button><button id="exit">Exit</button></div>
+    <div class="p3-card" id="pcard"><h4 id="pName"></h4><p id="pMeta"></p><p id="pBy"></p><div class="row2"><button id="pOpen">Open in the collection</button><button class="x" id="pX">Close</button></div></div>
+    <div class="p3-pad" id="pad"><button class="u" data-k="forward" aria-label="Forward">&#9650;</button><button class="l" data-k="left" aria-label="Turn left">&#9664;</button><button class="d" data-k="back" aria-label="Back">&#9660;</button><button class="r" data-k="right" aria-label="Turn right">&#9654;</button></div>
+   </div>
+  </div>
+  <div class="p3-help"><div><b>Look</b>Drag with the mouse or your finger.</div><div><b>Walk</b>Click the floor, or use W A S D / arrows.</div><div><b>Get close</b>Click a piece. Scroll to zoom.</div><div><b>Lights</b>Switch them off: only the two lamps stay on.</div></div>
+  <p style="margin-top:1.5rem;opacity:.65;font-size:.9rem">Work in progress: the Dúplex is already in full 3D; the rest of the pieces stand as cut-outs of our renders while their SolidWorks files are converted for the web.</p>
+ </div>
+</section>
+
+<!-- ================= 06 TESTING AI ================= -->
+<section class="p3-sec p3-ai" id="s06">
+ <svg class="p3-wig" viewBox="0 0 600 1000" aria-hidden="true"><path d="M420 -20 L370 330 Q360 380 310 372 L120 348 Q60 345 55 400 Q50 460 110 470 L330 500 Q390 510 380 570 Q370 625 310 620 L140 600 Q75 598 70 655 Q65 715 130 725 L340 760 Q400 772 392 830 Q385 885 325 880 L150 860" fill="none" stroke="#d8c3a5" stroke-width="56" stroke-linejoin="round"/></svg>
+ <div class="wrap">
+  <div class="p3-num" style="justify-content:flex-end;text-align:right"><span>06</span><h2>Testing the<br>limits of AI</h2></div>
+  <div class="p3-aigrid">
+   <div>
+    <p class="p3-lead">We put the whole collection in an exhibition space, rendered it, and asked AI to do the rest: simulate a visitor walking through, or someone sitting on the pieces.</p>
+   </div>
+   <div class="p3-goal"><p><b>Goal:</b> use AI to simulate a visitor walkthrough or someone sitting on the pieces.</p><p>And find out, honestly, where today&rsquo;s AI tools stop understanding a chair.</p><p style="font-size:.85rem;opacity:.8">Lucía</p></div>
+  </div>
+  <figure class="slot" data-empty="Lucía's AI video: coming soon" style="margin-top:3rem"><video src="f3/ai_walk.mp4" controls playsinline preload="metadata" onerror="this.parentNode.classList.add('empty')"></video></figure>
+  <div class="p3-ai3">
+   <figure class="slot" data-empty="What we asked for"><img src="f3/ai_1.jpg" alt="" onerror="this.parentNode.classList.add('empty')"><figcaption>What we asked for</figcaption></figure>
+   <figure class="slot" data-empty="What the AI got right"><img src="f3/ai_2.jpg" alt="" onerror="this.parentNode.classList.add('empty')"><figcaption>What it got right</figcaption></figure>
+   <figure class="slot" data-empty="Where it broke"><img src="f3/ai_3.jpg" alt="" onerror="this.parentNode.classList.add('empty')"><figcaption>Where it broke</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 07 RENDERS ================= -->
+<section class="p3-sec p3-ren" id="s07">
+ <div class="wrap">
+  <div class="p3-num"><span>07</span><h2>Renders</h2></div>
+  <h3 class="p3-h3">All together <span class="it">&middot; Martín</span></h3>
+  <p>Every chair and lamp of the collection, gathered in one scene.</p>
+  <div class="p3-rgrid all">
+   <figure class="slot" data-empty="Martín's render 1: coming soon"><img src="f3/render_all1.jpg" alt="All the objects together, render 1" onerror="this.parentNode.classList.add('empty')"></figure>
+   <figure class="slot" data-empty="Martín's render 2: coming soon"><img src="f3/render_all2.jpg" alt="All the objects together, render 2" onerror="this.parentNode.classList.add('empty')"></figure>
+   <figure class="slot" data-empty="Martín's render 3: coming soon"><img src="f3/render_all3.jpg" alt="All the objects together, render 3" onerror="this.parentNode.classList.add('empty')"></figure>
+  </div>
+  <h3 class="p3-h3">The Dúplex in Blender <span class="it">&middot; Inês</span></h3>
+  <p>Three lights, three moods. The grey one became the stage for the dog.</p>
+  <div class="p3-rgrid" id="rgrid">
+   <figure><img src="f3/render_duplex1.jpg" alt="Dúplex stool render, blue-grey background" loading="lazy"></figure>
+   <figure><img src="f3/render_duplex2.jpg" alt="Dúplex stool render, green background" loading="lazy"></figure>
+   <figure><img src="f3/render_duplex3.jpg" alt="Dúplex stool render, light grey background" loading="lazy"></figure>
+  </div>
+  <h3 class="p3-h3">The collection, one by one</h3>
+  <p>Tap any piece to open its card.</p>
+  <div class="p3-mini" id="mini" style="margin-top:1.2rem"></div>
+ </div>
+</section>
+
+<!-- ================= 08 LIGHTS OFF ================= -->
+<section class="p3-end" id="s08">
+ <div class="wrap">
+  <p class="p3-kick" style="opacity:.6">08 &middot; Lights off</p>
+  <h2 style="margin:0">Did we enjoy CM3D this time?</h2>
+  <div class="p3-lamps">
+   <div class="p3-lamp" id="lampV"><img src="f3/vilo_3d.webp" alt="Vilo floor lamp"><i style="left:92%;top:5%"></i></div>
+   <div class="p3-lamp" id="lampT"><img src="f3/tmc_3d.webp" alt="TMC lamp"><i style="left:43%;top:14%"></i></div>
+  </div>
+  <button class="p3-big" id="endSwitch" aria-pressed="false">Turn the lamps on</button>
+  <div class="word" aria-live="polite">FINALLY.</div>
+  <p>Fourteen objects, six tools, an animated dog and a room to walk through. And not a single sleepless night over surfaces.</p>
+  <div class="p3-learn">
+   <div><b>Separately works</b>A common theme is enough to make four separate projects feel like one.</div>
+   <div><b>Drawings first</b>Starting from technical drawings, DWG files and PDFs is the fastest way to model, and the best exam training.</div>
+   <div><b>Try other tools</b>Fusion, SketchUp, Blender, Procreate: each one changed how we think about SolidWorks.</div>
+   <div><b>Scale down, finish</b>400 frames became 165, and the idea survived. Finishing beats planning big.</div>
+  </div>
+  <a class="p3-next" href="nosotros.html">Meet the group &rarr;</a> &nbsp; <a class="p3-next" href="index.html">Back to home</a>
+ </div>
+</section>
+</main>
+<footer><div class="wm">Group 7</div><div class="g">
 <div><h4>Universidade de Aveiro</h4>Mestrado em Engenharia e Design de Produto<br>Conceção e Modelação 3D &middot; 2026/27</div>
 <div><h4>Teachers</h4>João Oliveira<br>Daniel Rodrigues</div>
 <div><h4>Group</h4>Inês Santos &middot; João Almeida<br>Lucía Expósito &middot; Martín Martínez</div>
 <div><h4>Contact us</h4><a href="mailto:grupo7.cm3d@example.com">grupo7.cm3d@example.com</a><br>Questions, feedback, or a lamp you want modeled.</div></div>
-<p style="font-size:0.8rem; opacity:0.7; max-width:60ch; margin-top:2rem;"><strong>AI use statement.</strong> Generative AI (Claude, Anthropic) supported the development of this website and the proofreading/translation of some texts. All 3D modeling, measurements, assemblies, technical drawings, renders and photographs are the group's own work. All content was reviewed by the group. <a href="nosotros.html#ai">Read more</a>.</p>
-</footer></body></html>
+<p style="font-size:0.8rem; opacity:0.7; max-width:60ch; margin-top:2rem;"><strong>AI use statement.</strong> Generative AI (Claude, Anthropic) supported the development of this website and the proofreading/translation of some texts. All 3D modeling, measurements, assemblies, technical drawings, renders and photographs are the group's own work. The Phase 3 placeholder image was generated with AI. All content was reviewed by the group. <a href="nosotros.html#ai">Read more</a>.</p>
+</footer>
+<script src="f3/pieces.js"></script>
+<script>
+(function(){
+var P = window.PIECES || [];
+var $ = function(s){return document.querySelector(s)}, $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var ZN = {lucia:'Lucía', joao:'João', martin:'Martín', ines:'Inês'}, ZORD = {lucia:0, joao:1, martin:2, ines:3};
+
+/* ---------- hero parallax ---------- */
+var hero = $('.p3-hero'), hc = $('#heroChair img');
+hero.addEventListener('pointermove', function(e){
+  var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  hc.style.setProperty('--mx', (x * -18) + 'px'); hc.style.setProperty('--my', (y * -12) + 'px');
+  $('#plr').style.transform = 'translate(' + (x * 30) + 'px,' + (y * 16) + 'px)';
+  $('#plb').style.transform = 'translate(' + (x * -20) + 'px,0)';
+  $('#ply').style.transform = 'translate(' + (x * 46) + 'px,' + (y * 30) + 'px)';
+});
+
+/* ---------- 01 zig zag draws on scroll + phase toggle ---------- */
+var zz = $('#zz'), zl = zz.getTotalLength(), why = $('#s01');
+zz.style.strokeDasharray = zl; zz.style.strokeDashoffset = zl;
+function zzScroll(){
+  var r = why.getBoundingClientRect(), vh = innerHeight;
+  var k = Math.min(1, Math.max(0, (vh - r.top) / (r.height + vh * .3)));
+  zz.style.strokeDashoffset = zl * (1 - k);
+}
+addEventListener('scroll', zzScroll, {passive:true}); zzScroll();
+$$('#vs .p3-toggle button').forEach(function(b){
+  b.addEventListener('click', function(){
+    if (b.classList.contains('on')) return;
+    $$('#vs .p3-toggle button').forEach(function(x){x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b);});
+    var vs = $('#vs'); vs.classList.add('swap');
+    setTimeout(function(){ $$('#vs dd').forEach(function(d){ d.innerHTML = d.getAttribute('data-' + b.dataset.k); }); vs.classList.remove('swap'); }, 250);
+  });
+});
+
+/* ---------- 02 collection ---------- */
+var list = [], idx = 0, filt = 'all', sortBy = 'year';
+var col = $('#s02'), flip = $('#flip');
+function build(){
+  list = P.filter(function(p){
+    if (filt === 'all') return true;
+    if (filt.indexOf('z:') === 0) return p.zone === filt.slice(2);
+    return p.sw.indexOf(filt.slice(2)) > -1;
+  }).sort(function(a, b){ return sortBy === 'year' ? a.sort - b.sort : (ZORD[a.zone] - ZORD[b.zone]) || (a.sort - b.sort); });
+  timeline();
+}
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function show(i, dir){
+  if (!list.length) return;
+  idx = (i + list.length) % list.length;
+  var p = list[idx];
+  col.style.setProperty('--bg', p.bg); col.style.setProperty('--ink', p.ink);
+  $('#sil').style.setProperty('--sil', 'url(f3/' + p.img + ')');
+  flip.classList.remove('flipped');
+  $('#cImg').src = 'f3/' + p.img; $('#cImg').alt = 'Our 3D model of the ' + p.name;
+  $('#cWho').textContent = 'Modelled by ' + p.by;
+  $('#cCount').textContent = pad(idx + 1) + ' / ' + pad(list.length);
+  $('#cName').textContent = p.name;
+  $('#cMeta').innerHTML = '<b>' + p.designer + '</b> &middot; ' + p.year;
+  $('#cStory').textContent = p.story;
+  $('#cTags').innerHTML = '<span class="p3-tag">by ' + p.by + '</span>' + p.sw.map(function(s){return '<span class="p3-tag">' + s + '</span>';}).join('') + (p.source ? '<span class="p3-tag">from: ' + p.source + '</span>' : '');
+  $('#cCh').textContent = p.challenge;
+  $('#bName').textContent = p.name;
+  $('#bList').innerHTML = [['Designer', p.designer], ['Year', p.year], ['Type', p.kind === 'lamp' ? 'Floor lamp' : (p.kind === 'stool' ? 'Bar stool' : 'Chair')], ['Modelled by', p.by], ['Software', p.sw.join(', ')], ['Started from', p.source || 'Reference images and real proportions'], ['Real height', Math.round(p.h * 100) + ' cm (approx.)']]
+    .map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+  $('#bFact').textContent = p.fact;
+  $('#cCmp').textContent = p.orig ? 'Original vs ours' : (p.proc ? 'See the process' : 'See the process');
+  $('#cCmp').style.display = (p.orig || p.proc) ? '' : 'none';
+  var inf = $('#info'); inf.classList.remove('p3-anim', 'back'); void inf.offsetWidth; inf.classList.add('p3-anim'); if (dir < 0) inf.classList.add('back');
+  $$('#time button').forEach(function(b){ b.classList.toggle('on', b.dataset.id === p.id); });
+}
+function timeline(){
+  var t = $('#time'), min = 1915, max = 2027, html = '';
+  [1920, 1940, 1960, 1980, 2000, 2020].forEach(function(y){ html += '<span class="yr" style="left:' + ((y - min) / (max - min) * 100) + '%">' + y + '</span>'; });
+  P.slice().sort(function(a,b){return a.sort-b.sort;}).forEach(function(p){
+    var inList = list.indexOf(p) > -1;
+    var lp = (p.sort - min) / (max - min) * 100; html += '<button data-id="' + p.id + '" class="' + (inList ? '' : 'dim') + (lp < 15 ? ' al' : (lp > 85 ? ' ar' : '')) + '" style="left:' + ((p.sort - min) / (max - min) * 100) + '%" data-label="' + p.name + ' · ' + p.year + '" aria-label="' + p.name + ', ' + p.year + '"></button>';
+  });
+  t.innerHTML = html;
+  $$('#time button').forEach(function(b){ b.addEventListener('click', function(){ select(b.dataset.id); }); });
+}
+function select(id){
+  var i = list.findIndex(function(p){ return p.id === id; });
+  if (i < 0) { filt = 'all'; $$('#chips [data-f]').forEach(function(c){ c.classList.toggle('on', c.dataset.f === 'all'); }); build(); i = list.findIndex(function(p){ return p.id === id; }); }
+  show(i, i >= idx ? 1 : -1);
+}
+window.p3select = select;
+$('#prev').onclick = function(){ show(idx - 1, -1); };
+$('#next').onclick = function(){ show(idx + 1, 1); };
+flip.onclick = function(){ flip.classList.toggle('flipped'); };
+flip.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip.classList.toggle('flipped'); } };
+$('#cFlip').onclick = function(){ flip.classList.toggle('flipped'); };
+$('#stage').addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') show(idx + 1, 1); if (e.key === 'ArrowLeft') show(idx - 1, -1); });
+(function(){ var sx = null, sy = 0; var st = $('#stage');
+  st.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  st.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) show(idx + 1, 1); else show(idx - 1, -1); } sx = null; });
+})();
+$$('#chips [data-f]').forEach(function(c){ c.addEventListener('click', function(){
+  filt = c.dataset.f; $$('#chips [data-f]').forEach(function(x){ x.classList.toggle('on', x === c); });
+  var cur = list[idx]; build(); var i = list.indexOf(cur); show(i < 0 ? 0 : i, 1);
+}); });
+var sb = $('#chips [data-sort]');
+sb.addEventListener('click', function(){
+  sortBy = sortBy === 'year' ? 'person' : 'year'; sb.classList.toggle('on', sortBy === 'person');
+  sb.querySelector('span').textContent = sortBy === 'person' ? 'Sorted by person' : 'Sort by person';
+  var cur = list[idx]; build(); show(Math.max(0, list.indexOf(cur)), 1);
+});
+/* compare / process dialog */
+var dlg = $('#dlg');
+$('#cCmp').onclick = function(){
+  var p = list[idx];
+  $('#dTitle').textContent = p.name;
+  if (p.orig) {
+    $('#dBody').innerHTML = '<div class="p3-cmp" id="cmp"><img src="f3/' + p.orig + '" alt="Original ' + p.name + '"><img class="top" src="f3/' + p.img + '" alt="Our model"><span class="lab l">Our model</span><span class="lab r">Original</span><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="Compare original and model"></div>';
+    var c = $('#cmp'); c.querySelector('input').addEventListener('input', function(e){ c.style.setProperty('--x', e.target.value + '%'); });
+    $('#dCap').textContent = 'Drag to compare. ' + (p.origCredit || 'Original: manufacturer / product photo, used for educational comparison.') + (p.proc ? '' : '');
+  } else {
+    $('#dBody').innerHTML = '<div class="p3-single"><img src="f3/' + p.proc + '" alt="' + p.procCap + '"></div>';
+    $('#dCap').textContent = p.procCap + ' · ' + p.by + ', ' + p.sw[0];
+  }
+  dlg.showModal();
+};
+$('#dClose').onclick = function(){ dlg.close(); };
+dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+build(); show(0, 1);
+
+/* ---------- 03 tool cards ---------- */
+$$('.p3-tc').forEach(function(c){ c.addEventListener('click', function(){ c.classList.toggle('flipped'); }); c.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flipped'); } }); });
+
+/* ---------- 04 dog ---------- */
+var dogv = $('#dogv'), player = $('#player'), snd = $('#sound');
+$$('.p3-tabs button').forEach(function(b){ b.addEventListener('click', function(){
+  $$('.p3-tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
+  var v = b.dataset.v; player.classList.toggle('final', v === 'final');
+  dogv.muted = true; snd.innerHTML = '&#128264; Sound on';
+  dogv.poster = 'f3/dog_' + v + '_poster.jpg'; dogv.src = 'f3/dog_' + v + '.mp4'; dogv.play().catch(function(){});
+}); });
+snd.onclick = function(){ dogv.muted = !dogv.muted; snd.innerHTML = dogv.muted ? '&#128264; Sound on' : '&#128263; Sound off'; if (!dogv.muted) { dogv.currentTime = 0; dogv.play(); } };
+var counted = false;
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+  if (e.target === dogv) { if (e.isIntersecting) dogv.play().catch(function(){}); else dogv.pause(); }
+  if (e.target.id === 'frames' && e.isIntersecting && !counted) { counted = true; var t0 = performance.now(); (function step(t){ var k = Math.min(1, (t - t0) / 1600); $('#fcount').textContent = Math.round(165 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0); }
+}); }, {threshold: .35});
+io.observe(dogv); io.observe($('#frames'));
+
+/* ---------- 05 exhibition ---------- */
+var room = $('#room'), X = null, lightsOn = true;
+function info(p){
+  var c = $('#pcard');
+  if (!p) { c.classList.remove('show'); return; }
+  $('#pName').textContent = p.name; $('#pMeta').textContent = p.designer + ' · ' + p.year;
+  $('#pBy').textContent = 'Modelled by ' + p.by + ' in ' + p.sw.join(' + '); $('#pOpen').dataset.id = p.id; c.classList.add('show');
+}
+$('#enter').onclick = function(){
+  var btn = this; btn.textContent = 'Loading…';
+  import('./f3/expo.js').then(function(m){
+    room.classList.add('on');
+    X = m.startExpo(room, P, {base: 'f3/', video: 'f3/dog_final.mp4', onPiece: info});
+    room.querySelector('canvas').focus({preventScroll: true});
+  }).catch(function(err){ console.error(err); btn.textContent = 'The 3D view could not start in this browser'; });
+};
+$('#exit').onclick = function(){ if (document.fullscreenElement) document.exitFullscreen(); if (X) { X.dispose(); X = null; } room.classList.remove('on'); info(null); $('#enter').textContent = 'Enter the exhibition →'; };
+$('#lights').onclick = function(){ lightsOn = !lightsOn; this.classList.toggle('off', !lightsOn); this.setAttribute('aria-pressed', lightsOn); if (X) X.setLights(lightsOn); };
+$('#fs').onclick = function(){ if (document.fullscreenElement) document.exitFullscreen(); else if (room.requestFullscreen) room.requestFullscreen(); };
+$$('#zones button').forEach(function(b){ b.onclick = function(){ if (X) X.goToZone(b.dataset.z); }; });
+$('#pX').onclick = function(){ info(null); };
+$('#pOpen').onclick = function(){ var id = this.dataset.id; select(id); document.getElementById('s02').scrollIntoView({behavior: 'smooth'}); };
+$$('#pad button').forEach(function(b){
+  var k = b.dataset.k;
+  var on = function(e){ e.preventDefault(); if (X) X[k](true); }, off = function(){ if (X) X[k](false); };
+  b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
+});
+new IntersectionObserver(function(es){ es.forEach(function(e){ if (!X) return; if (e.isIntersecting) X.resume(); else X.pause(); }); }, {threshold: .05}).observe(room);
+
+/* ---------- 07 renders: lightbox + mini collection ---------- */
+$$('#s07 .p3-rgrid img').forEach(function(img){ img.addEventListener('click', function(){
+  $('#dTitle').textContent = img.alt; $('#dBody').innerHTML = '<div class="p3-single"><img src="' + img.src + '" alt=""></div>'; $('#dCap').textContent = ''; dlg.showModal();
+}); });
+$('#mini').innerHTML = P.slice().sort(function(a,b){return a.sort-b.sort;}).map(function(p){ return '<button style="background:' + p.bg + '" data-id="' + p.id + '" aria-label="' + p.name + '"><img src="f3/' + p.img + '" alt="" loading="lazy"></button>'; }).join('');
+$$('#mini button').forEach(function(b){ b.onclick = function(){ select(b.dataset.id); document.getElementById('s02').scrollIntoView({behavior: 'smooth'}); }; });
+
+/* ---------- 08 lights off ---------- */
+$('#endSwitch').onclick = function(){ var s = $('#s08'), on = !s.classList.contains('on'); s.classList.toggle('on', on); this.textContent = on ? 'Turn them off' : 'Turn the lamps on'; this.setAttribute('aria-pressed', on); };
+})();
+</script>
+</body></html>
