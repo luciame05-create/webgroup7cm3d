@@ -128,7 +128,7 @@ export function startExpo(host, pieces, opts = {}) {
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
   });
   const glowTex = radial('rgba(255,225,170,1)', 'rgba(255,200,120,0)');
-  const spots = [], cones = [], pools = [], lampLights = [], glows = [], billboards = [], pickables = [], obstacles = [];
+  const spots = [], cones = [], pools = [], lampLights = [], glows = [], billboards = [], pickables = [], obstacles = [], glowMats = [];
   const plinthMat = new THREE.MeshStandardMaterial({ color: 0xe8e6e1, roughness: 0.75 });
 
   layout(pieces).forEach(([p, x, z, face]) => {
@@ -166,9 +166,18 @@ export function startExpo(host, pieces, opts = {}) {
     const top = ph;
     if (p.glb) {
       new GLTFLoader().load(base + p.glb, gltf => {
-        const m = gltf.scene; m.position.y = top; m.rotation.y = Math.PI * 0.15;
+        const m = gltf.scene; m.position.y = top;
+        m.rotation.y = p.rot !== undefined ? p.rot : (p.kind === 'lamp' ? 0.25 : 0.4);
         m.traverse(o => { if (o.isMesh) { o.userData.piece = p; pickables.push(o); } });
-        g.add(m);
+        if (p.glow3) {                                 // the two lamps: real light when the room goes dark
+          const [gx, gy, gz] = p.glow3;
+          const pl = new THREE.PointLight(0xffd59a, 0, 0, 1.25); pl.position.set(gx, gy - 0.06, gz); m.add(pl); lampLights.push(pl);
+          const gs = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+          gs.scale.setScalar(0.75); gs.position.set(gx, gy - 0.1, gz); m.add(gs); glows.push(gs);
+          const shade = m.getObjectByName('GLOW');
+          if (shade) shade.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.emissive = new THREE.Color(0xffc477); o.material.emissiveIntensity = 0; glowMats.push(o.material); } });
+        }
+        g.add(m); needs = true;
       });
     } else {
       loader.load(base + p.img, tex => {
@@ -340,6 +349,7 @@ export function startExpo(host, pieces, opts = {}) {
     billboards.forEach(b => b.material.emissive.setScalar(0.03 + 0.2 * L));
     lampLights.forEach(l => l.intensity = 7 * D);
     glows.forEach(g => g.material.opacity = 0.95 * D);
+    glowMats.forEach(mt => mt.emissiveIntensity = 1.6 * D);
     renderer.render(scene, camera);
   }
   frame();
