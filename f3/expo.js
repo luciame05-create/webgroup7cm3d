@@ -333,7 +333,9 @@ export function startExpo(host, pieces, opts = {}) {
     if (video && video.readyState >= 2 && !video.paused) needs = true;
     if (!needs) return;
     needs = false;
-
+    draw();
+  }
+  function draw() {
     camera.position.set(state.x, EYE, state.z);
     tmp.set(state.x - Math.sin(state.yaw) * Math.cos(state.pitch), EYE + Math.sin(state.pitch), state.z - Math.cos(state.yaw) * Math.cos(state.pitch));
     camera.lookAt(tmp);
@@ -353,6 +355,8 @@ export function startExpo(host, pieces, opts = {}) {
     renderer.render(scene, camera);
   }
   frame();
+  // film mode: set the camera and the light level directly and draw one frame now
+  function shot(st, light) { running = false; Object.assign(state, st); lightK = light; draw(); return renderer.domElement; }
 
   return {
     goToPiece, goToZone, setLights, walkTo,
@@ -361,6 +365,6 @@ export function startExpo(host, pieces, opts = {}) {
     pause() { running = false; if (video) video.pause(); },
     resume() { if (!running) { running = true; clock.getDelta(); needs = true; frame(); if (video) video.play().catch(() => {}); } },
     dispose() { running = false; ro.disconnect(); if (video) { video.pause(); video.src = ''; } renderer.dispose(); el.remove(); },
-    _debug: { scene, camera, state, render: () => { needs = true; } }
+    _debug: { scene, camera, state, render: () => { needs = true; }, shot, renderer }
   };
 }
