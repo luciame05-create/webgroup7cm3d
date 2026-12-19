@@ -176,6 +176,7 @@
 .p3-help{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.2rem;font-size:.85rem;opacity:.8}
 .p3-help b{display:block;color:var(--yel);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
 .p3-room:fullscreen{aspect-ratio:auto}
+.p3-walk{margin-top:3rem}.p3-walk h3{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .3rem}.p3-walk p{opacity:.8;margin:0 0 1rem}.p3-walk video{width:100%;display:block;background:#111;border:1px solid #222}
 
 /* 06 AI: Wiggle curves (slide 9) */
 .p3-ai{background:#efe6d6;color:#3a2514}
@@ -183,6 +184,55 @@
 .p3-ai .wrap{position:relative}
 .p3-aigrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start;margin-left:auto;max-width:900px}
 .p3-goal{background:#74482b;color:#fff;padding:1.6rem 1.8rem}.p3-goal p{margin:0}.p3-goal p+p{margin-top:.8rem}
+/* 06 · AI test (two chairs, images only) */
+.ai-intro{max-width:900px;margin:3rem 0 0 auto}
+.ai-intro ol{padding-left:1.2rem;margin:1rem 0;display:grid;gap:.4rem}
+.vb{display:inline-block;padding:.1rem .55rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:#fff}
+.vb.yes{background:#1F3FA8}.vb.almost{background:#F2C200;color:#111}.vb.no{background:#E02B2B}.vb.none{background:#3a251433;color:#3a2514}
+.ai-chair{margin-top:4rem;border-top:3px solid #3a2514;padding-top:1.2rem}
+.ai-chair>h3{font-size:clamp(1.5rem,3vw,2.2rem);margin:0;text-transform:uppercase}
+.ai-chair>p{margin:.2rem 0 1.2rem;max-width:640px}
+.ai-tries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.ai-try h4{margin:0 0 .5rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.ai-cmp{position:relative;aspect-ratio:16/9;background:#d9cdb9;overflow:hidden;user-select:none;touch-action:pan-y}
+.ai-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#bdbdbd}
+.ai-top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.ai-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 8px #0005}
+.ai-line span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:2.4rem;height:2.4rem;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111}
+.ai-cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:2}
+.ai-tag{position:absolute;top:.7rem;padding:.2rem .6rem;background:#111;color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.06em;z-index:1}
+.ai-tag.l{left:.7rem}.ai-tag.r{right:.7rem;background:#74482b}
+.ai-miss{position:absolute;left:0;top:0;bottom:0;width:50%;display:none;align-items:center;justify-content:center;text-align:center;padding:1rem;background:repeating-linear-gradient(45deg,#efe6d6,#efe6d6 12px,#e6dac6 12px,#e6dac6 24px);color:#3a2514;font-weight:700;font-size:.9rem;border-right:3px solid #fff}
+.ai-cmp.noai .ai-miss{display:flex}.ai-cmp.noai .ai-top,.ai-cmp.noai .ai-line,.ai-cmp.noai input{display:none}
+.ai-k{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin:.9rem 0 .2rem}
+.ai-prompt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;background:#3a2514;color:#efe6d6;padding:.6rem .7rem;margin:0}
+.ai-res{margin:.7rem 0 0}.ai-note{font-style:italic;margin:.3rem 0 0}
+.ai-final{margin-top:4rem;background:#3a2514;color:#efe6d6;padding:2rem 2.2rem}
+.ai-final .ai-k{opacity:.7;margin-top:0}
+.ai-big{font-size:clamp(3rem,8vw,5.5rem);font-weight:900;line-height:1;margin:.2rem 0 0}
+.ai-big small{font-size:.35em;opacity:.7;margin-left:.4rem}
+.ai-closing{font-size:1.3rem;font-weight:700;margin:1.2rem 0 0;max-width:760px}
+.ai-closing:empty{display:none}
+@media(max-width:860px){.ai-tries{grid-template-columns:minmax(0,1fr)}}
+/* 08 · how we modelled them */
+.p3-md{background:#f6f5f1;background-image:linear-gradient(#0000000a 1px,transparent 1px),linear-gradient(90deg,#0000000a 1px,transparent 1px);background-size:28px 28px}
+.md-intro{max-width:900px}.md-intro p:last-child{max-width:70ch}
+.md-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 1rem}
+.md-tags span{border:2px solid #111;padding:.3rem .7rem;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#fff}
+.md-who{margin-top:3rem}
+.md-who h3{display:flex;align-items:baseline;gap:.8rem;margin:0 0 1rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:3px solid #111;padding-bottom:.5rem}
+.md-who h3 span{background:var(--c);color:var(--i);font-size:1.5rem;letter-spacing:0;padding:.15rem .7rem}
+.md-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+.md-card{display:grid;grid-template-columns:110px minmax(0,1fr);background:#fff;border:2px solid #111}
+.md-img{display:flex;align-items:center;justify-content:center;padding:.6rem;border-right:2px solid #111}
+.md-img img{width:100%;max-height:130px;object-fit:contain}
+.md-txt{padding:.9rem 1rem}
+.md-tech{margin:0;font-size:1.1rem;font-weight:900;text-transform:uppercase;line-height:1.1}
+.md-txt h4{margin:.25rem 0 .2rem;font-size:.85rem;font-weight:700;opacity:.75}
+.md-sw{margin:0 0 .5rem;display:flex;flex-wrap:wrap;gap:.3rem}
+.md-sw span{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:#111;color:#fff;padding:.1rem .4rem}
+.md-txt p:last-child{margin:0;font-size:.92rem;line-height:1.45}
+@media(max-width:480px){.md-grid{grid-template-columns:minmax(0,1fr)}.md-card{grid-template-columns:86px minmax(0,1fr)}}
 .p3-ai3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.5rem}
 .p3-ai3 figure{background:#fff8;padding:1rem}.p3-ai3 figcaption{color:#3a2514;font-weight:700}
 
@@ -191,6 +241,23 @@
 .p3-rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0 3rem}
 .p3-rgrid figure{margin:0}.p3-rgrid img{aspect-ratio:4/5;object-fit:cover;cursor:zoom-in;background:#ddd}
 .p3-rgrid.all img{aspect-ratio:16/10}
+.p3-rc{margin:1.2rem 0 3rem;outline:none}
+.p3-rc-stage{position:relative;background:#bdbdbd;aspect-ratio:16/9;overflow:hidden}
+.p3-rc-stage img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:opacity .25s}
+.p3-rc-stage img.fade{opacity:0}
+.p3-rc-arr{position:absolute;top:50%;transform:translateY(-50%);width:3.4rem;height:3.4rem;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.5rem;cursor:pointer;box-shadow:0 6px 18px #0003}
+.p3-rc-arr:hover{background:var(--yel)}.p3-rc-arr.l{left:1rem}.p3-rc-arr.r{right:1rem}
+.p3-rc-bar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem 0;border-bottom:2px solid #111}
+.p3-rc-bar b{font-size:1.15rem;text-transform:uppercase}.p3-rc-bar #rcMeta{opacity:.7;font-size:.9rem}
+.p3-rc-dots{display:flex;gap:.35rem;margin-left:auto}
+.p3-rc-dots button{width:.7rem;height:.7rem;border-radius:50%;border:2px solid #111;background:transparent;padding:0;cursor:pointer}
+.p3-rc-dots button.on{background:#111}
+.p3-rc-count{font-size:.8rem;font-weight:700;letter-spacing:.06em;min-width:4.5rem;text-align:right}
+.p3-rc-tabs{display:flex;gap:.5rem;overflow-x:auto;padding:.8rem 0 .2rem;scrollbar-width:thin}
+.p3-rc-tabs button{flex:none;width:4.6rem;height:4.6rem;border:2px solid transparent;padding:.35rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .2s,transform .2s}
+.p3-rc-tabs button img{max-width:100%;max-height:100%;object-fit:contain}
+.p3-rc-tabs button:hover{opacity:.9}.p3-rc-tabs button.on{opacity:1;border-color:#111;transform:translateY(-3px)}
+@media(max-width:560px){.p3-rc-arr{width:2.6rem;height:2.6rem;font-size:1.1rem}.p3-rc-arr.l{left:.5rem}.p3-rc-arr.r{right:.5rem}.p3-rc-dots{margin-left:0}}
 .p3-mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem}
 .p3-mini button{aspect-ratio:1;border:0;padding:10%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s}
 .p3-mini button:hover{transform:translateY(-4px)}
@@ -235,7 +302,7 @@
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="nav"><a href="index.html">Group 7 &middot; CM3D</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li class="dd"><a href="fase1.html">Phase 1 &#9662;</a><ul><li><a href="fase1.html#s01">01 &nbsp;The object</a></li><li><a href="fase1.html#s02">02 &nbsp;Disassembly</a></li><li><a href="fase1.html#s03">03 &nbsp;Measuring</a></li><li><a href="fase1.html#s04">04 &nbsp;Modeling</a></li><li><a href="fase1.html#s05">05 &nbsp;Assembly & drawings</a></li><li><a href="fase1.html#s06">06 &nbsp;Challenges</a></li></ul></li><li class="dd"><a href="fase2.html">Phase 2 &#9662;</a><ul><li><a href="fase2.html#s01">01 &nbsp;The object</a></li><li><a href="fase2.html#s02">02 &nbsp;Disassembly</a></li><li><a href="fase2.html#s03">03 &nbsp;Surfaces</a></li><li><a href="fase2.html#s04">04 &nbsp;Everyone&rsquo;s battle</a></li><li><a href="fase2.html#s05">05 &nbsp;The turning point</a></li><li><a href="fase2.html#s06">06 &nbsp;Teamwork</a></li><li><a href="fase2.html#s07">07 &nbsp;Assembly</a></li><li><a href="fase2.html#s08">08 &nbsp;Renders</a></li><li><a href="fase2.html#s09">09 &nbsp;What we learned</a></li></ul></li><li class="dd"><a href="fase3.html" class="on">Phase 3 &#9662;</a><ul><li><a href="fase3.html#s01">01 &nbsp;Why chairs?</a></li><li><a href="fase3.html#s02">02 &nbsp;The collection</a></li><li><a href="fase3.html#s03">03 &nbsp;Six tools</a></li><li><a href="fase3.html#s04">04 &nbsp;The dog &amp; the Dúplex</a></li><li><a href="fase3.html#s05">05 &nbsp;Walk the exhibition</a></li><li><a href="fase3.html#s06">06 &nbsp;Testing AI</a></li><li><a href="fase3.html#s07">07 &nbsp;Renders</a></li><li><a href="fase3.html#s08">08 &nbsp;Lights off</a></li></ul></li><li><a href="nosotros.html">About us</a></li></ul></nav></header>
+<header class="nav"><a href="index.html">Group 7 &middot; CM3D</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li class="dd"><a href="fase1.html">Phase 1 &#9662;</a><ul><li><a href="fase1.html#s01">01 &nbsp;The object</a></li><li><a href="fase1.html#s02">02 &nbsp;Disassembly</a></li><li><a href="fase1.html#s03">03 &nbsp;Measuring</a></li><li><a href="fase1.html#s04">04 &nbsp;Modeling</a></li><li><a href="fase1.html#s05">05 &nbsp;Assembly & drawings</a></li><li><a href="fase1.html#s06">06 &nbsp;Challenges</a></li></ul></li><li class="dd"><a href="fase2.html">Phase 2 &#9662;</a><ul><li><a href="fase2.html#s01">01 &nbsp;The object</a></li><li><a href="fase2.html#s02">02 &nbsp;Disassembly</a></li><li><a href="fase2.html#s03">03 &nbsp;Surfaces</a></li><li><a href="fase2.html#s04">04 &nbsp;Everyone&rsquo;s battle</a></li><li><a href="fase2.html#s05">05 &nbsp;The turning point</a></li><li><a href="fase2.html#s06">06 &nbsp;Teamwork</a></li><li><a href="fase2.html#s07">07 &nbsp;Assembly</a></li><li><a href="fase2.html#s08">08 &nbsp;Renders</a></li><li><a href="fase2.html#s09">09 &nbsp;What we learned</a></li></ul></li><li class="dd"><a href="fase3.html" class="on">Phase 3 &#9662;</a><ul><li><a href="fase3.html#s01">01 &nbsp;Why chairs?</a></li><li><a href="fase3.html#s02">02 &nbsp;The collection</a></li><li><a href="fase3.html#s03">03 &nbsp;Six tools</a></li><li><a href="fase3.html#s04">04 &nbsp;The dog &amp; the Dúplex</a></li><li><a href="fase3.html#s05">05 &nbsp;Walk the exhibition</a></li><li><a href="fase3.html#s06">06 &nbsp;Testing AI</a></li><li><a href="fase3.html#s07">07 &nbsp;Renders</a></li><li><a href="fase3.html#s08">08 &nbsp;How we modelled them</a></li><li><a href="fase3.html#s09">09 &nbsp;Lights off</a></li></ul></li><li><a href="nosotros.html">About us</a></li></ul></nav></header>
 <main>
 
 <!-- ================= HERO ================= -->
@@ -384,6 +451,7 @@
    </div>
   </div>
   <div class="p3-help"><div><b>Look</b>Drag with the mouse or your finger.</div><div><b>Walk</b>Click the floor, or use W A S D / arrows.</div><div><b>Get close</b>Click a piece. Scroll to zoom.</div><div><b>Lights</b>Switch them off: only the two lamps stay on.</div></div>
+  <div class="p3-walk"><h3>Or just watch the walk</h3><p>43 seconds through the room: from the entrance, past the four zones, to the moment the lights go out and only the two lamps stay on.</p><video src="f3/expo_walk.mp4" poster="f3/expo_walk_poster.jpg" controls muted playsinline preload="metadata"></video></div>
   <p style="margin-top:1.5rem;opacity:.65;font-size:.9rem">Every piece is our own 3D model, converted from SolidWorks, Fusion 360 and SketchUp for the web. Work in progress: the Taliesin chair still stands as a cut-out of its render.</p>
  </div>
 </section>
@@ -395,16 +463,24 @@
   <div class="p3-num" style="justify-content:flex-end;text-align:right"><span>06</span><h2>Testing the<br>limits of AI</h2></div>
   <div class="p3-aigrid">
    <div>
-    <p class="p3-lead">We put the whole collection in an exhibition space, rendered it, and asked AI to do the rest: simulate a visitor walking through, or someone sitting on the pieces.</p>
+    <p class="p3-lead">We modelled every piece by hand, measuring every plane and every curve. Then we asked AI to draw two of them in seconds. This is how far it got.</p>
    </div>
-   <div class="p3-goal"><p><b>Goal:</b> use AI to simulate a visitor walkthrough or someone sitting on the pieces.</p><p>And find out, honestly, where today&rsquo;s AI tools stop understanding a chair.</p><p style="font-size:.85rem;opacity:.8">Lucía</p></div>
+   <div class="p3-goal"><p><b>Goal:</b> find out, honestly, where today&rsquo;s AI stops understanding a chair.</p><p>A 3D model has to be right from every side. Does an AI picture?</p><p style="font-size:.85rem;opacity:.8">Lucía</p></div>
   </div>
   <div class="p3-quote" style="background:#fffaf2;color:#3a2514;border-left:8px solid #74482b;font-size:1.25rem;max-width:900px;margin:2.5rem 0 0 auto"><p>&ldquo;I found it really interesting to see everything you can do with AI. Playing around with it, trying different prompts and figuring out how it actually works was a lot of fun, and it is mind-blowing how far it can go.&rdquo;</p><p>Lucía Expósito</p></div>
-  <figure class="slot" data-empty="Lucía's AI video: coming soon" style="margin-top:3rem"><video src="f3/ai_walk.mp4" controls playsinline preload="metadata" onerror="this.parentNode.classList.add('empty')"></video></figure>
-  <div class="p3-ai3">
-   <figure class="slot" data-empty="What we asked for"><img src="f3/ai_1.jpg" alt="" onerror="this.parentNode.classList.add('empty')"><figcaption>What we asked for</figcaption></figure>
-   <figure class="slot" data-empty="What the AI got right"><img src="f3/ai_2.jpg" alt="" onerror="this.parentNode.classList.add('empty')"><figcaption>What it got right</figcaption></figure>
-   <figure class="slot" data-empty="Where it broke"><img src="f3/ai_3.jpg" alt="" onerror="this.parentNode.classList.add('empty')"><figcaption>Where it broke</figcaption></figure>
+  <div class="ai-intro">
+   <p>We kept it short and simple: two chairs, two tries each, one tool (Gemini). We picked the two shapes we expected to give the AI the most trouble: the bent birch loops of the <b>Paimio</b> and the stacked cardboard waves of the <b>Wiggle</b>.</p>
+   <ol>
+    <li><b>Try 1 &middot; Just the name.</b> We only type the chair&rsquo;s name. Does it know the chair?</li>
+    <li><b>Try 2 &middot; Here is our model.</b> We give it our render and ask for the chair seen from the side. Then we compare it with our real side view.</li>
+   </ol>
+   <p>Each result gets a verdict: <b class="vb yes">right</b> <b class="vb almost">almost</b> <b class="vb no">wrong</b>. Drag the line on each picture to compare.</p>
+  </div>
+  <div id="aiChairs"></div>
+  <div class="ai-final" id="aiFinal">
+   <p class="ai-k">Final score</p>
+   <p class="ai-big"><span id="aiTot">&ndash;</span><small id="aiOf"></small></p>
+   <p class="ai-closing" id="aiClosing"></p>
   </div>
  </div>
 </section>
@@ -413,12 +489,20 @@
 <section class="p3-sec p3-ren" id="s07">
  <div class="wrap">
   <div class="p3-num"><span>07</span><h2>Renders</h2></div>
-  <h3 class="p3-h3">All together <span class="it">&middot; Martín &amp; João</span></h3>
-  <p>Every chair and lamp of the collection, gathered in one scene.</p>
-  <div class="p3-rgrid all">
-   <figure class="slot" data-empty="Martín &amp; João's render 1: coming soon"><img src="f3/render_all1.jpg" alt="All the objects together, render 1" onerror="this.parentNode.classList.add('empty')"></figure>
-   <figure class="slot" data-empty="Martín &amp; João's render 2: coming soon"><img src="f3/render_all2.jpg" alt="All the objects together, render 2" onerror="this.parentNode.classList.add('empty')"></figure>
-   <figure class="slot" data-empty="Martín &amp; João's render 3: coming soon"><img src="f3/render_all3.jpg" alt="All the objects together, render 3" onerror="this.parentNode.classList.add('empty')"></figure>
+  <h3 class="p3-h3">Every piece, rendered <span class="it">&middot; João</span></h3>
+  <p>João rendered the whole collection under the same studio light, so the pieces can be compared side by side. Use the arrows: renders of the same piece stay together.</p>
+  <div class="p3-rc" id="rc" tabindex="0" aria-roledescription="carousel" aria-label="Renders of the collection, use the arrow keys">
+   <div class="p3-rc-stage">
+    <img id="rcImg" src="f3/rnd_redblue_1.jpg" alt="">
+    <button class="p3-rc-arr l" id="rcPrev" aria-label="Previous render">&larr;</button>
+    <button class="p3-rc-arr r" id="rcNext" aria-label="Next render">&rarr;</button>
+   </div>
+   <div class="p3-rc-bar">
+    <div><b id="rcName"></b> <span id="rcMeta"></span></div>
+    <div class="p3-rc-dots" id="rcDots"></div>
+    <span class="p3-rc-count" id="rcCount"></span>
+   </div>
+   <div class="p3-rc-tabs" id="rcTabs"></div>
   </div>
   <h3 class="p3-h3">The Dúplex in Blender <span class="it">&middot; Inês</span></h3>
   <p>Three lights, three moods. The grey one became the stage for the dog.</p>
@@ -433,10 +517,28 @@
  </div>
 </section>
 
-<!-- ================= 08 LIGHTS OFF ================= -->
-<section class="p3-end" id="s08">
+<!-- ================= 08 HOW WE MODELLED THEM ================= -->
+<section class="p3-sec p3-md" id="s08">
  <div class="wrap">
-  <p class="p3-kick" style="opacity:.6">08 &middot; Lights off</p>
+  <div class="p3-num"><span>08</span><h2>How we<br>modelled them</h2></div>
+  <div class="md-intro">
+   <p class="p3-lead">This is a 3D Design and Modelling course, so here is the part that matters most: how each piece was actually built.</p>
+   <p>Same starting point for all of us: a drawing, a profile or studied points, and the real proportions. What changed was the trick each piece needed. Some were one extrusion; others asked for tangencies, precise planes, surfaces or an assembly of eleven parts.</p>
+  </div>
+  <div class="md-tags" aria-label="Techniques used">
+   <span>Extrusions</span><span>Reference planes</span><span>Tangency</span><span>Surfaces &amp; 3D sketch</span><span>Assemblies</span><span>Tubes</span><span>Profiles + thickness</span>
+  </div>
+<div class="md-who"><h3 style="--c:#E02B2B;--i:#fff"><span>Lucía</span>3 pieces</h3><div class="md-grid"><article class="md-card"><div class="md-img" style="background:#D62828"><img src="f3/redblue_3d.webp" alt="Red and Blue Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">Precise planes</p><h4>Red and Blue Chair</h4><p class="md-sw"><span>SolidWorks</span></p><p>Every board is a simple extrusion. The real work was the reference planes: the backrest and the seat each sit at their own angle, so the planes had to be placed exactly from the PDF drawing for every board to land where Rietveld put it.</p></div></article><article class="md-card"><div class="md-img" style="background:#161616"><img src="f3/paimio_3d.webp" alt="Paimio Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">Tangency</p><h4>Paimio Chair</h4><p class="md-sw"><span>SolidWorks</span><span>AutoCAD</span></p><p>The birch loops are arcs and lines that are all tangent to each other. Without tangency the curves would show kinks; with it, the frame reads as one continuous bend. Every radius came from the 2D AutoCAD drawing.</p></div></article><article class="md-card"><div class="md-img" style="background:#C98B4E"><img src="f3/zigzag_3d.webp" alt="Zig Zag Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">One extruded line</p><h4>Zig Zag Chair</h4><p class="md-sw"><span>SolidWorks</span></p><p>The simplest one: the whole Z is a single line with a thickness, drawn once in profile and extruded to the width of the chair.</p></div></article></div></div>
+<div class="md-who"><h3 style="--c:#C69C6D;--i:#111"><span>Inês</span>5 pieces</h3><div class="md-grid"><article class="md-card"><div class="md-img" style="background:#B3121B"><img src="f3/panton_3d.webp" alt="Panton Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">Surfaces</p><h4>Panton Chair</h4><p class="md-sw"><span>SolidWorks</span></p><p>The iron in Phase 2 left a bitter taste, so Inês wanted a rematch. She built the Panton with surfaces: a 3D sketch first, with guide curves running through points she had studied beforehand.</p></div></article><article class="md-card"><div class="md-img" style="background:#B98E5E"><img src="f3/wiggle_3d.webp" alt="Wiggle Side Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">Profile + thickness</p><h4>Wiggle Side Chair</h4><p class="md-sw"><span>SolidWorks</span></p><p>Modelled from a vector profile of the wave, then given thickness.</p></div></article><article class="md-card"><div class="md-img" style="background:#E8D9B4"><img src="f3/steltman_3d.webp" alt="Steltman Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">New software</p><h4>Steltman Chair</h4><p class="md-sw"><span>Fusion 360</span></p><p>Her first model ever in Fusion 360, straight from a technical drawing.</p></div></article><article class="md-card"><div class="md-img" style="background:#7E9786"><img src="f3/duplex_3d.webp" alt="Dúplex Stool" loading="lazy"></div><div class="md-txt"><p class="md-tech">Tube tool</p><h4>Dúplex Stool</h4><p class="md-sw"><span>Fusion 360</span><span>Blender</span></p><p>Fusion 360 has a tool literally called &ldquo;Tube&rdquo;, which is exactly what the three wobbly legs needed. Then she took it to Blender to render it.</p></div></article><article class="md-card"><div class="md-img" style="background:#5B3A25"><img src="f3/rahis_3d.webp" alt="Rahis Dining Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">The cut</p><h4>Rahis Dining Chair</h4><p class="md-sw"><span>SolidWorks</span></p><p>Modelled from a technical drawing. The cut in the walnut backrest was the hard part.</p></div></article></div></div>
+<div class="md-who"><h3 style="--c:#F2C200;--i:#111"><span>Martín</span>3 pieces</h3><div class="md-grid"><article class="md-card"><div class="md-img" style="background:#F3EBD2"><img src="f3/tmc_3d.webp" alt="TMC Lamp" loading="lazy"></div><div class="md-txt"><p class="md-tech">11-part assembly</p><h4>TMC Lamp</h4><p class="md-sw"><span>SolidWorks</span></p><p>Eleven different parts put together in one assembly, some of them able to move, like the shade that slides along the shaft. His practice for bigger assemblies.</p></div></article><article class="md-card"><div class="md-img" style="background:#55625C"><img src="f3/standard_3d.webp" alt="Standard Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">Parts as references</p><h4>Standard Chair</h4><p class="md-sw"><span>SolidWorks</span></p><p>The angles of the legs, backrest and seat had to match. Martín solved it by using the parts he had already made as references for the next ones.</p></div></article><article class="md-card"><div class="md-img" style="background:#3B2A20"><img src="f3/taliesin_3d.webp" alt="Taliesin 1 Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">Familiar ground</p><h4>Taliesin 1 Chair</h4><p class="md-sw"><span>SketchUp</span></p><p>He started here, in SketchUp, a program he already knew, to build momentum before moving on to SolidWorks.</p></div></article></div></div>
+<div class="md-who"><h3 style="--c:#1F3FA8;--i:#fff"><span>João</span>3 pieces</h3><div class="md-grid"><article class="md-card"><div class="md-img" style="background:#D9C7A1"><img src="f3/cesca_3d.webp" alt="Cesca Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">Tube meets surface</p><h4>Cesca Chair</h4><p class="md-sw"><span>SolidWorks</span></p><p>One bent tube plus a flat seat and back. The hardest part was merging the round tubes cleanly with the flat surfaces.</p></div></article><article class="md-card"><div class="md-img" style="background:#EFEDE8"><img src="f3/goncalo_3d.webp" alt="Gonçalo Chair" loading="lazy"></div><div class="md-txt"><p class="md-tech">Tube meets surface</p><h4>Gonçalo Chair</h4><p class="md-sw"><span>SolidWorks</span></p><p>Same battle as the Cesca, on the chair you find on every café terrace in Portugal.</p></div></article><article class="md-card"><div class="md-img" style="background:#2C2C2C"><img src="f3/vilo_3d.webp" alt="Vilo Floor Lamp" loading="lazy"></div><div class="md-txt"><p class="md-tech">Simple wins</p><h4>Vilo Floor Lamp</h4><p class="md-sw"><span>SolidWorks</span></p><p>It looked like the most complex of his three pieces. It ended up being the fastest and simplest to model.</p></div></article></div></div>
+ </div>
+</section>
+
+<!-- ================= 09 LIGHTS OFF ================= -->
+<section class="p3-end" id="s09">
+ <div class="wrap">
+  <p class="p3-kick" style="opacity:.6">09 &middot; Lights off</p>
   <h2 style="margin:0">Did we enjoy CM3D this time?</h2>
   <div class="p3-lamps">
    <div class="p3-lamp" id="lampV"><img src="f3/vilo_3d.webp" alt="Vilo floor lamp"><i style="left:92%;top:5%"></i></div>
@@ -460,9 +562,10 @@
 <div><h4>Teachers</h4>João Oliveira<br>Daniel Rodrigues</div>
 <div><h4>Group</h4>Inês Santos &middot; João Almeida<br>Lucía Expósito &middot; Martín Martínez</div>
 <div><h4>Contact us</h4><a href="mailto:grupo7.cm3d@example.com">grupo7.cm3d@example.com</a><br>Questions, feedback, or a lamp you want modeled.</div></div>
-<p style="font-size:0.8rem; opacity:0.7; max-width:60ch; margin-top:2rem;"><strong>AI use statement.</strong> Generative AI (Claude, Anthropic) supported the development of this website, including the interactive 3D exhibition of Phase 3, and the proofreading/translation of some texts. All 3D modeling, measurements, assemblies, technical drawings, renders, animations and photographs are the group's own work. In Phase 3, AI video generation was used on purpose, as an experiment, and is labelled as such. All content was reviewed by the group. <a href="nosotros.html#ai">Read more</a>.</p>
+<p style="font-size:0.8rem; opacity:0.7; max-width:60ch; margin-top:2rem;"><strong>AI use statement.</strong> Generative AI (Claude, Anthropic) supported the development of this website, including the interactive 3D exhibition of Phase 3, and the proofreading/translation of some texts. All 3D modeling, measurements, assemblies, technical drawings, renders, animations and photographs are the group's own work. In Phase 3, AI image generation (Gemini) was used on purpose, as an experiment, and is labelled as such. All content was reviewed by the group. <a href="nosotros.html#ai">Read more</a>.</p>
 </footer>
 <script src="f3/pieces.js"></script>
+<script src="f3/ai_results.js"></script>
 <script>
 (function(){
 var P = window.PIECES || [];
@@ -636,6 +739,75 @@ $$('#pad button').forEach(function(b){
 });
 new IntersectionObserver(function(es){ es.forEach(function(e){ if (!X) return; if (e.isIntersecting) X.resume(); else X.pause(); }); }, {threshold: .05}).observe(room);
 
+/* ---------- 06 AI test: two chairs, two tries (results in f3/ai_results.js) ---------- */
+(function(){
+  var R = window.AI_RESULTS || {done:false, chairs:{}};
+  var byId = {}; P.forEach(function(p){ byId[p.id] = p; });
+  var VL = {yes:'Right', almost:'Almost', no:'Wrong'}, PTS = {yes:1, almost:.5, no:0};
+  function vb(v){ return v ? '<b class="vb ' + v + '">' + VL[v] + '</b>' : '<b class="vb none">Not tested yet</b>'; }
+  function fmt(x){ x = Math.round(x * 2) / 2; var w = Math.floor(x); return (w || x === 0 ? w : '') + (x - w ? '½' : ''); }
+  var C = [
+    {id:'paimio', why:'Two closed loops of bent birch with a plywood seat floating between them. Every curve is tangent to the next.', v1:'rnd_paimio_1', v2:'rnd_paimio_2'},
+    {id:'wiggle', why:'Layers of corrugated cardboard folded into a wave. The profile is the whole design.', v1:'rnd_wiggle_1', v2:'rnd_wiggle_2'}
+  ];
+  function p1(p){ return 'A photo of the ' + p.name + ' by ' + p.designer + ' (' + p.year + '), alone in an empty grey studio, soft light, three-quarter view, 16:9.'; }
+  function p2(p){ return '[our render attached] This is our 3D model of the ' + p.name + '. Show this exact same chair in a pure side view (profile), same material, same grey studio, 16:9. Do not change its shape.'; }
+  function cmp(ai, ours, label){
+    return '<div class="ai-cmp noai"><img src="f3/' + ours + '.jpg" alt="Our model: ' + label + '"><div class="ai-top"><img data-src="f3/' + ai + '.jpg" alt="The AI\u2019s version: ' + label + '"></div>' +
+      '<div class="ai-line"><span>&harr;</span></div><span class="ai-tag l">AI</span><span class="ai-tag r">Ours</span>' +
+      '<div class="ai-miss">Lucía&rsquo;s Gemini result: coming soon</div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the AI picture with our model"></div>';
+  }
+  var T = 0, N = 0;
+  $('#aiChairs').innerHTML = C.map(function(c){
+    var p = byId[c.id], r = (R.chairs || {})[c.id] || {}, t1 = r.try1 || {}, t2 = r.try2 || {};
+    [t1, t2].forEach(function(t){ if (t.v) { T += PTS[t.v]; N++; } });
+    return '<div class="ai-chair" data-id="' + c.id + '"><h3>' + p.name + '</h3><p>' + p.designer + ', ' + p.year + '. ' + c.why + '</p><div class="ai-tries">' +
+      '<div class="ai-try"><h4>Try 1 &middot; Just the name</h4>' + cmp('ai_' + c.id + '_1', c.v1, p.name) + '<p class="ai-k">What we typed</p><p class="ai-prompt">' + p1(p) + '</p><p class="ai-res">' + vb(t1.v) + '</p><p class="ai-note">' + (t1.note || '') + '</p></div>' +
+      '<div class="ai-try"><h4>Try 2 &middot; Here is our model, show its side</h4>' + cmp('ai_' + c.id + '_2', c.v2, p.name + ', side view') + '<p class="ai-k">What we typed</p><p class="ai-prompt">' + p2(p) + '</p><p class="ai-res">' + vb(t2.v) + '</p><p class="ai-note">' + (t2.note || '') + '</p></div>' +
+      '</div></div>';
+  }).join('');
+  $$('#aiChairs .ai-cmp').forEach(function(box){
+    var top = box.querySelector('.ai-top'), line = box.querySelector('.ai-line'), img = top.querySelector('img'), rg = box.querySelector('input');
+    rg.addEventListener('input', function(){ top.style.clipPath = 'inset(0 ' + (100 - rg.value) + '% 0 0)'; line.style.left = rg.value + '%'; });
+    img.onload = function(){ box.classList.remove('noai'); };
+    img.onerror = function(){ if (R.done) box.closest('.ai-try').hidden = true; };
+    img.src = img.dataset.src;
+  });
+  if (N) { $('#aiTot').textContent = fmt(T); $('#aiOf').textContent = '/ ' + N + ' for the AI'; }
+  else { $('#aiTot').textContent = '?'; $('#aiOf').textContent = 'the test is still running'; }
+  $('#aiClosing').textContent = R.closing || '';
+})();
+
+/* ---------- 07 renders: João's carousel, grouped by piece ---------- */
+var RN = {redblue:3, cesca:4, paimio:4, zigzag:3, standard:3, taliesin:3, goncalo:5, tmc:3, steltman:3, panton:3, wiggle:3, rahis:3, vilo:5};
+var RS = [];
+P.slice().sort(function(a,b){return a.sort-b.sort;}).forEach(function(p){ for (var n = 1; n <= (RN[p.id] || 0); n++) RS.push({p: p, n: n, of: RN[p.id], src: 'f3/rnd_' + p.id + '_' + n + '.jpg'}); });
+var ri = 0, rimg = $('#rcImg');
+function rshow(i){
+  ri = (i + RS.length) % RS.length; var r = RS[ri];
+  rimg.classList.add('fade');
+  var pre = new Image(); pre.onload = pre.onerror = function(){ rimg.src = r.src; rimg.alt = 'Render of the ' + r.p.name + ', ' + r.n + ' of ' + r.of; rimg.classList.remove('fade'); }; pre.src = r.src;
+  [1, -1].forEach(function(d){ var q = RS[(ri + d + RS.length) % RS.length]; (new Image()).src = q.src; });
+  $('#rcName').textContent = r.p.name; $('#rcMeta').textContent = r.p.designer + ' · ' + r.p.year;
+  $('#rcCount').textContent = (ri + 1) + ' / ' + RS.length;
+  var dots = ''; for (var n = 1; n <= r.of; n++) dots += '<button class="' + (n === r.n ? 'on' : '') + '" data-n="' + n + '" aria-label="Render ' + n + ' of ' + r.of + '"></button>';
+  $('#rcDots').innerHTML = dots;
+  $$('#rcDots button').forEach(function(b){ b.onclick = function(){ rshow(RS.findIndex(function(q){ return q.p === r.p && q.n === +b.dataset.n; })); }; });
+  $$('#rcTabs button').forEach(function(b){ var on = b.dataset.id === r.p.id; b.classList.toggle('on', on); if (on && b.scrollIntoView && rtouched) b.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); });
+}
+var rtouched = false;
+$('#rcTabs').innerHTML = RS.filter(function(r){ return r.n === 1; }).map(function(r){ return '<button data-id="' + r.p.id + '" style="background:' + r.p.bg + '" aria-label="' + r.p.name + '"><img src="f3/' + r.p.img + '" alt="" loading="lazy"></button>'; }).join('');
+$$('#rcTabs button').forEach(function(b){ b.onclick = function(){ rtouched = true; rshow(RS.findIndex(function(q){ return q.p.id === b.dataset.id; })); }; });
+$('#rcPrev').onclick = function(){ rtouched = true; rshow(ri - 1); };
+$('#rcNext').onclick = function(){ rtouched = true; rshow(ri + 1); };
+$('#rc').addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { rtouched = true; rshow(ri + 1); } if (e.key === 'ArrowLeft') { rtouched = true; rshow(ri - 1); } });
+(function(){ var sx = null; var st = $('.p3-rc-stage');
+  st.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive: true});
+  st.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 45) { rtouched = true; rshow(ri + (dx < 0 ? 1 : -1)); } sx = null; });
+})();
+rimg.addEventListener('click', function(){ var r = RS[ri]; $('#dTitle').textContent = r.p.name + ' · render ' + r.n + '/' + r.of; $('#dBody').innerHTML = '<div class="p3-single"><img src="' + r.src + '" alt=""></div>'; $('#dCap').textContent = 'Render: João · ' + r.p.designer + ', ' + r.p.year; dlg.showModal(); });
+rshow(0);
+
 /* ---------- 07 renders: lightbox + mini collection ---------- */
 $$('#s07 .p3-rgrid img').forEach(function(img){ img.addEventListener('click', function(){
   $('#dTitle').textContent = img.alt; $('#dBody').innerHTML = '<div class="p3-single"><img src="' + img.src + '" alt=""></div>'; $('#dCap').textContent = ''; dlg.showModal();
@@ -644,7 +816,7 @@ $('#mini').innerHTML = P.slice().sort(function(a,b){return a.sort-b.sort;}).map(
 $$('#mini button').forEach(function(b){ b.onclick = function(){ select(b.dataset.id); document.getElementById('s02').scrollIntoView({behavior: 'smooth'}); }; });
 
 /* ---------- 08 lights off ---------- */
-$('#endSwitch').onclick = function(){ var s = $('#s08'), on = !s.classList.contains('on'); s.classList.toggle('on', on); this.textContent = on ? 'Turn them off' : 'Turn the lamps on'; this.setAttribute('aria-pressed', on); };
+$('#endSwitch').onclick = function(){ var s = $('#s09'), on = !s.classList.contains('on'); s.classList.toggle('on', on); this.textContent = on ? 'Turn them off' : 'Turn the lamps on'; this.setAttribute('aria-pressed', on); };
 })();
 </script>
 </body></html>
